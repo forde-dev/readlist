@@ -1,0 +1,14 @@
+services:
+  readlist:
+    build: .
+    container_name: readlist-api
+    ports:
+      - "8000:8000"
+    environment:
+      - API_TOKEN=${API_TOKEN}
+    volumes:
+      - readlist-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  readlist-data:
